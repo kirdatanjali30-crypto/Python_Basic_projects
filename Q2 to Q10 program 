@@ -1,0 +1,642 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMdf2cs5LH34085Tyf8aj27",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/kirdatanjali30-crypto/Python_Basic_projects/blob/main/Q2%20to%20Q10%20program%20\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def analyze_string(s):\n",
+        "    if s == \"\":\n",
+        "        print(\"Empty string\")\n",
+        "        return\n",
+        "    print(\"Length:\", len(s))\n",
+        "    print(\"Reverse:\", s[::-1])\n",
+        "\n",
+        "    vowels = \"aeiouAEIOU\"\n",
+        "    count = 0\n",
+        "\n",
+        "    for ch in s:\n",
+        "        if ch in vowels:\n",
+        "            count += 1\n",
+        "\n",
+        "    print(\"Vowels:\", count)\n",
+        "\n",
+        "    for i in range(len(s)):\n",
+        "        print(\"Positive Index:\", i, \"Negative Index:\", i - len(s), s[i])\n",
+        "\n",
+        "text = input(\"Enter a string: \")\n",
+        "analyze_string(text)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bdBKpNgjvRy2",
+        "outputId": "8ad6b079-24fa-4fb7-a978-7944efaa1382"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a string: Anjali\n",
+            "Length: 6\n",
+            "Reverse: ilajnA\n",
+            "Vowels: 3\n",
+            "Positive Index: 0 Negative Index: -6 A\n",
+            "Positive Index: 1 Negative Index: -5 n\n",
+            "Positive Index: 2 Negative Index: -4 j\n",
+            "Positive Index: 3 Negative Index: -3 a\n",
+            "Positive Index: 4 Negative Index: -2 l\n",
+            "Positive Index: 5 Negative Index: -1 i\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def manage_marks():\n",
+        "    marks = []\n",
+        "\n",
+        "    try:\n",
+        "        for i in range(5):\n",
+        "            m = float(input(\"Enter mark: \"))\n",
+        "            marks.append(m)\n",
+        "\n",
+        "        print(\"Average:\", sum(marks) / len(marks))\n",
+        "        print(\"Highest:\", max(marks))\n",
+        "        print(\"Lowest:\", min(marks))\n",
+        "\n",
+        "        marks.sort(reverse=True)\n",
+        "        print(\"Descending:\", marks)\n",
+        "\n",
+        "    except ValueError:\n",
+        "        print(\"Please enter numbers only.\")\n",
+        "\n",
+        "manage_marks()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "5xSWpq2VvcEe",
+        "outputId": "c80b7624-1f1d-4b70-9582-fb18a884de9d"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter mark: 90\n",
+            "Enter mark: 85\n",
+            "Enter mark: 80\n",
+            "Enter mark: 75\n",
+            "Enter mark: 91\n",
+            "Average: 84.2\n",
+            "Highest: 91.0\n",
+            "Lowest: 75.0\n",
+            "Descending: [91.0, 90.0, 85.0, 80.0, 75.0]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "class Student:\n",
+        "\n",
+        "    def __init__(self, name, roll):\n",
+        "        self.name = name\n",
+        "        self.roll = roll\n",
+        "        self.marks = []\n",
+        "\n",
+        "    def add_mark(self, mark):\n",
+        "        try:\n",
+        "            if mark < 0 or mark > 100:\n",
+        "                raise ValueError\n",
+        "            self.marks.append(mark)\n",
+        "        except ValueError:\n",
+        "            print(\"Invalid Mark\")\n",
+        "\n",
+        "    def get_average(self):\n",
+        "        if len(self.marks) == 0:\n",
+        "            return 0\n",
+        "        return sum(self.marks) / len(self.marks)\n",
+        "\n",
+        "    def display_info(self):\n",
+        "        print(\"Name:\", self.name)\n",
+        "        print(\"Roll:\", self.roll)\n",
+        "        print(\"Marks:\", self.marks)\n",
+        "        print(\"Average:\", self.get_average())\n",
+        "\n",
+        "s = Student(input(\"Enter Name: \"), int(input(\"Enter Roll: \")))\n",
+        "\n",
+        "for i in range(3):\n",
+        "    m = int(input(\"Enter Mark: \"))\n",
+        "    s.add_mark(m)\n",
+        "\n",
+        "s.display_info()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "j_vkMlNUvxUu",
+        "outputId": "7185cc35-945f-4b51-8212-3aeb8bd9a11c"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter Name: Anjali\n",
+            "Enter Roll: 21\n",
+            "Enter Mark: 80\n",
+            "Enter Mark: 91\n",
+            "Enter Mark: 75\n",
+            "Name: Anjali\n",
+            "Roll: 21\n",
+            "Marks: [80, 91, 75]\n",
+            "Average: 82.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def student_database():\n",
+        "    students = {}\n",
+        "\n",
+        "    while True:\n",
+        "        print(\"\\n1.Add\")\n",
+        "        print(\"2.Search\")\n",
+        "        print(\"3.Display\")\n",
+        "        print(\"4.Exit\")\n",
+        "\n",
+        "        ch = input(\"Enter Choice: \")\n",
+        "\n",
+        "        if ch == \"1\":\n",
+        "            roll = input(\"Roll No: \")\n",
+        "            name = input(\"Name: \")\n",
+        "            age = input(\"Age: \")\n",
+        "            city = input(\"City: \")\n",
+        "\n",
+        "            students[roll] = {\n",
+        "                \"Name\": name,\n",
+        "                \"Age\": age,\n",
+        "                \"City\": city\n",
+        "            }\n",
+        "\n",
+        "        elif ch == \"2\":\n",
+        "            roll = input(\"Enter Roll No: \")\n",
+        "\n",
+        "            if roll in students:\n",
+        "                print(students.get(roll))\n",
+        "            else:\n",
+        "                print(\"Student Not Found\")\n",
+        "\n",
+        "        elif ch == \"3\":\n",
+        "            for roll, data in students.items():\n",
+        "                print(roll, data)\n",
+        "\n",
+        "        elif ch == \"4\":\n",
+        "            print(\"Thank You\")\n",
+        "            break\n",
+        "\n",
+        "        else:\n",
+        "            print(\"Invalid Choice\")\n",
+        "\n",
+        "student_database()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "aM25tTbjwfqx",
+        "outputId": "d83ed396-f054-4283-dcf3-df7077c11a9c"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "1.Add\n",
+            "2.Search\n",
+            "3.Display\n",
+            "4.Exit\n",
+            "Enter Choice: 1\n",
+            "Roll No: 21\n",
+            "Name: Anjali\n",
+            "Age: 18\n",
+            "City: Ambajogai\n",
+            "\n",
+            "1.Add\n",
+            "2.Search\n",
+            "3.Display\n",
+            "4.Exit\n",
+            "Enter Choice: 2\n",
+            "Enter Roll No: 21\n",
+            "{'Name': 'Anjali', 'Age': '18', 'City': 'Ambajogai'}\n",
+            "\n",
+            "1.Add\n",
+            "2.Search\n",
+            "3.Display\n",
+            "4.Exit\n",
+            "Enter Choice: 3\n",
+            "21 {'Name': 'Anjali', 'Age': '18', 'City': 'Ambajogai'}\n",
+            "\n",
+            "1.Add\n",
+            "2.Search\n",
+            "3.Display\n",
+            "4.Exit\n",
+            "Enter Choice: 4\n",
+            "Thank You\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import random\n",
+        "import math\n",
+        "\n",
+        "try:\n",
+        "    s = set()\n",
+        "\n",
+        "    print(\"Enter 10 numbers:\")\n",
+        "\n",
+        "    for i in range(10):\n",
+        "        num = int(input())\n",
+        "        s.add(num)\n",
+        "\n",
+        "    t = tuple(s)\n",
+        "\n",
+        "    print(\"Tuple:\", t)\n",
+        "\n",
+        "    if len(t) >= 3:\n",
+        "        print(\"3 Random Numbers:\", random.sample(t, 3))\n",
+        "    else:\n",
+        "        print(\"Not enough numbers\")\n",
+        "\n",
+        "    total = sum(t)\n",
+        "    print(\"Square Root of Sum:\", math.sqrt(total))\n",
+        "\n",
+        "except ValueError:\n",
+        "    print(\"Please enter number only\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "WTQHAOUYw2BO",
+        "outputId": "06bc03b9-afe2-4dfe-9bf5-6d31a66e1008"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter 10 numbers:\n",
+            "1\n",
+            "2\n",
+            "3\n",
+            "4\n",
+            "5\n",
+            "6\n",
+            "7\n",
+            "8\n",
+            "9\n",
+            "10\n",
+            "Tuple: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)\n",
+            "3 Random Numbers: [9, 7, 4]\n",
+            "Square Root of Sum: 7.416198487095663\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "try:\n",
+        "    square = lambda x: x * x\n",
+        "\n",
+        "    numbers = range(1, 21)\n",
+        "\n",
+        "    squares = list(map(square, numbers))\n",
+        "\n",
+        "    print(\"Squares:\", squares)\n",
+        "\n",
+        "    print(\"Even Squares:\")\n",
+        "    for i in squares:\n",
+        "        if i % 2 == 0:\n",
+        "            print(i)\n",
+        "\n",
+        "except Exception as e:\n",
+        "    print(\"Error:\", e)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "0VK41MyxxWtq",
+        "outputId": "c85bda7d-8340-4a51-d314-02a0fab5bbf1"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Squares: [1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225, 256, 289, 324, 361, 400]\n",
+            "Even Squares:\n",
+            "4\n",
+            "16\n",
+            "36\n",
+            "64\n",
+            "100\n",
+            "144\n",
+            "196\n",
+            "256\n",
+            "324\n",
+            "400\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "class Employee:\n",
+        "\n",
+        "    def __init__(self, emp_id, name, department, salary):\n",
+        "        self.emp_id = emp_id\n",
+        "        self.name = name\n",
+        "        self.details = (department, salary)\n",
+        "\n",
+        "    def show_details(self):\n",
+        "        print(\"ID:\", self.emp_id)\n",
+        "        print(\"Name:\", self.name)\n",
+        "        print(\"Department:\", self.details[0])\n",
+        "        print(\"Salary:\", self.details[1])\n",
+        "        print()\n",
+        "\n",
+        "employees = {}\n",
+        "\n",
+        "employees[101] = Employee(101, \"Anjali\", \"HR\", 25000)\n",
+        "employees[102] = Employee(102, \"Shruti\", \"IT\", 30000)\n",
+        "employees[103] = Employee(103, \"Aarti\", \"Sales\", 28000)\n",
+        "\n",
+        "for emp in employees.values():\n",
+        "    emp.show_details()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "nuIMdWKvxj5v",
+        "outputId": "58709903-02ae-464e-ac0e-62329f1278e2"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ID: 101\n",
+            "Name: Anjali\n",
+            "Department: HR\n",
+            "Salary: 25000\n",
+            "\n",
+            "ID: 102\n",
+            "Name: Shruti\n",
+            "Department: IT\n",
+            "Salary: 30000\n",
+            "\n",
+            "ID: 103\n",
+            "Name: Aarti\n",
+            "Department: Sales\n",
+            "Salary: 28000\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import math\n",
+        "\n",
+        "try:\n",
+        "    sentence = input(\"Enter a sentence: \")\n",
+        "\n",
+        "    words = sentence.split()\n",
+        "\n",
+        "    unique = sorted(set(words))\n",
+        "\n",
+        "    print(\"Unique Words:\")\n",
+        "    for word in unique:\n",
+        "        print(word)\n",
+        "\n",
+        "    count = len(unique)\n",
+        "    print(\"Count2 =\", math.pow(count, 2))\n",
+        "\n",
+        "except Exception as e:\n",
+        "    print(\"Error:\", e)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BjqivxvWx0lN",
+        "outputId": "47a6cd0a-afec-4fb6-ae93-cd7a159e8fa4"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a sentence: Python is easy python is good \n",
+            "Unique Words:\n",
+            "Python\n",
+            "easy\n",
+            "good\n",
+            "is\n",
+            "python\n",
+            "Count2 = 25.0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "import math\n",
+        "import random\n",
+        "from datetime import datetime\n",
+        "\n",
+        "history = {}\n",
+        "\n",
+        "while True:\n",
+        "    print(\"\\n1. Basic Calculator\")\n",
+        "    print(\"2. Scientific Calculator\")\n",
+        "    print(\"3. Random Number\")\n",
+        "    print(\"4. View History\")\n",
+        "    print(\"5. Exit\")\n",
+        "\n",
+        "    choice = input(\"Enter Choice: \")\n",
+        "\n",
+        "    if choice == \"1\":\n",
+        "        try:\n",
+        "            a = float(input(\"Enter First Number: \"))\n",
+        "            b = float(input(\"Enter Second Number: \"))\n",
+        "            op = input(\"Enter (+,-,*,/): \")\n",
+        "\n",
+        "            if op == \"+\":\n",
+        "                ans = a + b\n",
+        "            elif op == \"-\":\n",
+        "                ans = a - b\n",
+        "            elif op == \"*\":\n",
+        "                ans = a * b\n",
+        "            elif op == \"/\":\n",
+        "                ans = a / b\n",
+        "            else:\n",
+        "                print(\"Invalid Operator\")\n",
+        "                continue\n",
+        "\n",
+        "            print(\"Answer:\", ans)\n",
+        "            history[str(datetime.now())] = ans\n",
+        "\n",
+        "        except Exception:\n",
+        "            print(\"Invalid Input\")\n",
+        "\n",
+        "    elif choice == \"2\":\n",
+        "        n = float(input(\"Enter Number: \"))\n",
+        "        ans = math.sqrt(n)\n",
+        "        print(\"Square Root:\", ans)\n",
+        "        history[str(datetime.now())] = ans\n",
+        "\n",
+        "    elif choice == \"3\":\n",
+        "        r = random.randint(1, 100)\n",
+        "        print(\"Random Number:\", r)\n",
+        "        history[str(datetime.now())] = r\n",
+        "\n",
+        "    elif choice == \"4\":\n",
+        "        for time, result in history.items():\n",
+        "            print(time, \":\", result)\n",
+        "\n",
+        "    elif choice == \"5\":\n",
+        "        print(\"Thank You!\")\n",
+        "        break\n",
+        "\n",
+        "    else:\n",
+        "        print(\"Invalid Choice\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Wm-yWtWMyR42",
+        "outputId": "30ef93c5-5874-4484-9d91-a39f204d3244"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "1. Basic Calculator\n",
+            "2. Scientific Calculator\n",
+            "3. Random Number\n",
+            "4. View History\n",
+            "5. Exit\n",
+            "Enter Choice: 1\n",
+            "Enter First Number: 10\n",
+            "Enter Second Number: 30\n",
+            "Enter (+,-,*,/): +\n",
+            "Answer: 40.0\n",
+            "\n",
+            "1. Basic Calculator\n",
+            "2. Scientific Calculator\n",
+            "3. Random Number\n",
+            "4. View History\n",
+            "5. Exit\n",
+            "Enter Choice: 2\n",
+            "Enter Number: 20\n",
+            "Square Root: 4.47213595499958\n",
+            "\n",
+            "1. Basic Calculator\n",
+            "2. Scientific Calculator\n",
+            "3. Random Number\n",
+            "4. View History\n",
+            "5. Exit\n",
+            "Enter Choice: 3\n",
+            "Random Number: 63\n",
+            "\n",
+            "1. Basic Calculator\n",
+            "2. Scientific Calculator\n",
+            "3. Random Number\n",
+            "4. View History\n",
+            "5. Exit\n",
+            "Enter Choice: 4\n",
+            "2026-06-27 11:14:31.657469 : 40.0\n",
+            "2026-06-27 11:14:49.897414 : 4.47213595499958\n",
+            "2026-06-27 11:14:57.917318 : 63\n",
+            "\n",
+            "1. Basic Calculator\n",
+            "2. Scientific Calculator\n",
+            "3. Random Number\n",
+            "4. View History\n",
+            "5. Exit\n",
+            "Enter Choice: 5\n",
+            "Thank You!\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
